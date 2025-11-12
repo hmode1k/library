@@ -31,14 +31,21 @@ function Book(name, author, pages, status) {
 }
 
 
-function addBookToLibrary() {
-    const book = new Book("lol", "jk rowling", 33, "unread");
+function addBookToLibrary(name, author, pages, status) {
+    const book = new Book(name, author, pages, status);
     myLibrary.push(book);
 }
 
-addBookToLibrary();
+addBookToLibrary('The Catcher in the Rye', 'J.D. Salinger', 304, 'Unread');
+addBookToLibrary('Lolita', 'Vladimir Nabokov', 317, 'Unread');
+addBookToLibrary('The Stand', 'Stephen King', 1152, 'Unread');
+addBookToLibrary('Harry Potter and the Deathly Hallows', 'J.K. Rowling', 784, 'Unread');
+
+
 
 function displayBooks() {
+
+    table.innerHTML = '';
     myLibrary.forEach(book => {
         let name = document.createElement('td');
         let author = document.createElement('td');
@@ -83,5 +90,31 @@ console.log(myLibrary);
 displayBooks();
 
 function submitForm() {
-    console.log('submitted');
+    const formdata = new FormData(form);
+    const data = Object.fromEntries(formdata);
+
+    console.log(data);
+    addBookToLibrary(data.title, data.author, data.pages, data.status);
+    closeModal();
+    displayBooks();
+}
+
+function deleteBook(book) {
+    let index = myLibrary.findIndex(item => item.id === book.id);
+    myLibrary.splice(index, 1);
+    displayBooks();
+}
+
+function changeStat(book) {
+    let arraybook = myLibrary.find(item => item.id === book.id);
+    if (book) {
+        if (arraybook.status === 'Unread') {
+            arraybook.status = 'Read';
+        }
+        else {
+            arraybook.status = 'Unread';
+        }
+    }
+
+    displayBooks();
 }
